@@ -8,7 +8,7 @@
 * інформація про кожного з рецензентів
 Приклад інформації(json- формат):
 
-"hotelName": "Breeze Suites",
+   "hotelName": "Breeze Suites",
         "id": "5c4476adeb81733cd386475f",
         "images": [],
         "fromBooking": true,
