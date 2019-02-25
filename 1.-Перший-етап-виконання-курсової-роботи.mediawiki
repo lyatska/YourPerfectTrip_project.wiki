@@ -27,3 +27,97 @@ __TOC__
 Під час виконання даного проекту для використання знадобляться витяг даних з таких основних ресурсів, як Google Maps, Goibibo, Zomato. У ході виконання можливе залучення й інших засобів.
 
 ===Вимога на систему===
+
+'''Спонсор проекту(Project Sponsor)'''
+*Анастасія Ляцька
+
+'''Бізнес потреба (Business Need)'''
+* допомога користувачу у виборі найбільш вигідного варіанту заданого ним запиту
+* генерація інформації про заданий користувачем запит
+* поширення інформації про заклади харчування та готелі серед користувачів
+
+'''Бізнес вимоги (Business Requirements)'''
+* міститься вся інформація про готелі та заклади харчування
+* підтримується можливість фільтрування та генерації даної інформації
+
+'''Бізнес вигоди (користь) (Business Value)'''
+* даний проект дасть змогу користувачу зекономити власний час та кошти
+* поширення інформації про готелі та ресторани завдяки даному проекту позитивно позначаться на збільшенні відвідувачів даних закладів
+
+'''Питання та обмеження (Special Issues or Constraints)'''
+* робота повинна бути виконана до 12 травня 2019 р.
+* є ймовірність залучення в роботу додаткових API або вилучення заданих(за потреби)
+
+===Опис функціональних можливостей АРІ===
+
+Під час виконання даного проекту за потреби можливе додаткове використання Goibibo API та Zomato API, а також залучений до використання Google Maps API. Приклад функціональних можливостей Goibibo API : 
+відображення назви готелю
+посилання на зображення( якщо є в наявності)
+назва міста
+id готелю
+інформація про відгуки
+інформація про кожного з рецензентів
+Приклад інформації(json- формат): 
+   "hotelName": "Breeze Suites",
+        "id": "5c4476adeb81733cd386475f",
+        "images": [],
+        "fromBooking": true,
+        "featured": false,
+        "hotelCity": "Bengaluru",
+        "voyagerId": "6583561120682238989",
+        "reviewedDays": 35,
+        "reviewer": {
+         "lastName": "Raut",
+         "id": "575d07523487dce131cdf6ae",
+         "firstName": "Hrishikesh"
+        },
+        "totalRating": 4,
+        "approvedImageCount": 0,
+        "reviewTitle": "",
+        "createdAt": "2019-01-20 13:25:01.530000",
+        "reviewContent": "Good Budget Hotel. Good Breakfast."
+       }
+
+===Приклад використання одного з вказаних АРІ===
+
+CODE 
+        def SearchHotelsByCity(self, city_id):
+        '''
+        Get a list of hotels available in a city alongwith
+        information of each hotel.
+        '''
+        return (requests.get(self.BASE + "voyager/" +
+               "?method=hotels.get_hotels_data_by_city" +
+               "&city_id=%d" % city_id, params=self.auth).json())
+        GO = goibiboAPI('08ef2b85', 'a9bf1194bad1f36b6a5f286d549ad335')
+        print(GO.SearchHotelsByCity(6771549831164675055))
+PART OF OUTPUT 
+  'hotelName': 'Hotel Tiara',
+  'id': '5c5c68d741a03f20045e4e18',
+   'images': [
+  {
+    'status': 'approved',
+    'liked': None,
+    'thumbUrl': 'https://ugc-content.s3.ap-south-1.amazonaws.com/Bangalore-Hotel%20Tiara-Ramesh-1549644425768.jpg',
+    'url': 'https://ugc-content.s3.ap-south-1.amazonaws.com/Bangalore-Hotel%20Tiara-Ramesh-1549644425768.jpg',
+    'hotelReviewId': '5c5c68d741a03f20045e4e18',
+    'bigUrl': 'https://ugc-content.s3.ap-south-1.amazonaws.com/Bangalore-Hotel%20Tiara-Ramesh-1549644425768.jpg',
+    'id': '5c5db2888b99493c00de643f'
+  }
+  ],
+  'fromBooking': True,
+  'featured': False,
+  'hotelCity': 'Bangalore',
+  'voyagerId': '2346387236300030862',
+  'reviewedDays': 17,
+  'reviewer': {
+    'lastName': 'Kadam',
+    'id': '5c5c68d72469032100045b75',
+    'firstName': 'Ramesh'
+  },
+  'totalRating': 3,
+  'approvedImageCount': 1,
+  'reviewTitle': '',
+  'createdAt': '2019-02-07 17:20:23.175000',
+  'reviewContent': 'Nice avarage quality with low price.'
+  }
