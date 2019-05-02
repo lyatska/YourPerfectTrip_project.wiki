@@ -25,3 +25,4 @@ __TOC__
 ===Діаграма класу для реалізації необхідної структури даних.===
 [[https://github.com/lyatska/YourPerfectTrip_project/blob/master/images/diagram1.jpg]]
 ===Діаграма класу для реалізації абстрактного типу даних.===
+[[https://github.com/lyatska/YourPerfectTrip_project/blob/master/images/diagram2.jpg]]
